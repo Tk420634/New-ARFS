@@ -39,7 +39,7 @@
 	put_materials_in_product_from_ingredients(item_list, returner)
 	consume_crafting_ingredients(item_list, returner)
 	move_to_world(returner, construction_location)
-	give_experience(user)
+	give_experience(user, item_list, returner)
 	return returner
 
 /datum/crafting_bench_recipe/proc/transfer_reagent_imbues_from_ingredients_to_product(list/ingredients, obj/item/product, mob/living/user)
@@ -416,7 +416,7 @@
 		/obj/item/stack/sheet/mineral/gold = 1,
 		/obj/item/stack/sheet/mineral/silver = 1,
 	)
-	resulting_item = /obj/item/storage/belt/hip_holster/cowboy
+	resulting_item = /obj/item/storage/belt/holster/hip_holster/cowboy
 	relevant_skill_level = 5
 	time_to_assemble = 3 SECONDS
 	completion_memory_given = /datum/memory/smithing/cowboy_holster
@@ -431,7 +431,7 @@
 		/obj/item/stack/sheet/bluespace_crystal = 1,
 		/obj/item/circuitboard/machine/recharger = 1,
 	)
-	resulting_item = /obj/item/storage/belt/hip_holster/charging
+	resulting_item = /obj/item/storage/belt/holster/hip_holster/charging
 	relevant_skill_level = 7
 	exp_give = 20
 	time_to_assemble = 3 SECONDS
@@ -453,7 +453,7 @@
 		/obj/item/stack/sheet/cloth = 2,
 		/obj/item/stack/sheet/mineral/gold = 1,
 	)
-	resulting_item = /obj/item/storage/belt/crusader
+	resulting_item =  /obj/item/storage/belt/sheath/hip_only/crusader
 	relevant_skill_level = 4
 	time_to_assemble = 3 SECONDS
 	completion_memory_given = /datum/memory/smithing/crusader_belt
@@ -466,7 +466,7 @@
 		/obj/item/stack/sheet/leather = 6,
 		/obj/item/stack/sheet/cloth = 6,
 	)
-	resulting_item = /obj/item/storage/belt/sheath/multi
+	resulting_item = /obj/item/storage/belt/sheath/hip_only/multi
 	relevant_skill_level = 4
 	time_to_assemble = 3 SECONDS
 	completion_memory_given = /datum/memory/smithing/multi_scabbard
@@ -480,7 +480,7 @@
 		/obj/item/stack/sheet/mineral/silver = 1,
 		/obj/item/stack/sheet/bluespace_crystal = 1,
 	)
-	resulting_item = /obj/item/storage/belt/sheath/repairing
+	resulting_item = /obj/item/storage/belt/sheath/hip_only/repairing
 	relevant_skill_level = 5
 	time_to_assemble = 3 SECONDS
 	completion_memory_given = /datum/memory/smithing/repairing_scabbard
@@ -493,7 +493,7 @@
 		/obj/item/stack/sheet/leather = 3,
 		/obj/item/stack/sheet/cloth = 2,
 	)
-	resulting_item = /obj/item/storage/belt/knifethrowers_belt
+	resulting_item = /obj/item/storage/belt/sheath/hip_only/knifethrowers_belt
 	relevant_skill_level = 4
 	time_to_assemble = 3 SECONDS
 	completion_memory_given = /datum/memory/smithing/knifethrower

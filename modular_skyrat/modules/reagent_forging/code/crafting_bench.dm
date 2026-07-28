@@ -244,21 +244,18 @@
 	var/obj/obj_tong_search = locate() in forge_item.contents
 	if(obj_tong_search)
 		var/returner = item_interaction(user, obj_tong_search)
-		if(length(tool.contents) < 1)
-			forge_item.icon_state = "tong_empty"
 		return returner
 	else
 		if(!isnull(forged_item_on_surface))
 			if(forged_item_on_surface.loc != src)
 				forged_item_on_surface.forceMove(forge_item)
-				forge_item.icon_state = "tong_full"
 				balloon_alert(user, "took [forged_item_on_surface]")
 				forged_item_on_surface = null
 			return ITEM_INTERACT_SUCCESS
 		else
 			var/temp_list = generate_stack_held_list_radial()
 			var/option = show_radial_menu(user, src, temp_list, radius = 38, require_near = TRUE, tooltips = TRUE)
-			if(user.get_active_held_item() != tool)
+			if(user.get_active_held_item() == tool)
 				if(!isnull(stack_item_container[option]))
 					var/obj/item/stack/sheet/output_stack = stack_item_container[option]
 					if(!isnull(output_stack) && output_stack.loc == src)
@@ -269,8 +266,6 @@
 					if(!isnull(output_complete) && output_complete.loc == src)
 						output_complete.tong_act(user, tool)
 						return ITEM_INTERACT_SUCCESS
-			else
-				balloon_alert(user, "you let go of [tool]!")
 
 	return NONE
 
