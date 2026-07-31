@@ -160,13 +160,51 @@
 	if(isnull(master)) //If we've lost our controller, something has gone terribly wrong.
 		return
 
-	var/direction = pick(GLOB.cardinals)
-	var/turf/stepturf = get_step(src, direction)
-	if(!istype(stepturf))
+	// BUBBER EDIT ADDITION START - SPACE VINES OVERHAUL
+	var/direction
+	var/turf/stepturf
+	var/list/free_dirs = list()
+	var/list/door_dirs = list()
+	for(var/candidate_dir in GLOB.cardinals)
+		var/turf/candidate = get_step(src, candidate_dir)
+		if(!istype(candidate) || is_space_or_openspace(candidate) || istype(candidate, /turf/closed))
+			continue
+		var/area/candidate_area = get_area(candidate)
+		if(candidate_area?.outdoors && !(trait_flags & SPACEVINE_COLD_RESISTANT))
+			continue
+		var/obj/machinery/door/airlock/candidate_door = locate() in candidate
+		if(candidate_door?.density)
+			var/turf/beyond = get_step(candidate, candidate_dir)
+			var/datum/gas_mixture/beyond_air = beyond?.return_air()
+			if(beyond_air?.return_pressure() >= HAZARD_LOW_PRESSURE)
+				door_dirs += candidate_dir
+			continue
+		if(locate(/obj/machinery/power/supermatter_crystal) in candidate)
+			continue
+		if(vine_passage_blocked(candidate, candidate_dir))
+			continue
+		if(locate(/obj/structure/spacevine) in candidate)
+			continue
+		free_dirs += candidate_dir
+	if(length(free_dirs))
+		// matches the odds of the vanilla random cardinal pick so production still governs pace
+		// mutated tiles get a growth bonus so a mutated lineage can win contested tiles against its plain neighbors
+		var/spread_chance = length(free_dirs) * SPACEVINE_SPREAD_CHANCE_PER_DIRECTION
+		if(length(mutations))
+			spread_chance += SPACEVINE_MUTATED_GROWTH_BONUS
+		if(!prob(spread_chance))
+			return
+		direction = pick(free_dirs)
+		stepturf = get_step(src, direction)
+	else if(length(door_dirs) && growth_stage >= 2 && world.time >= next_pry_attempt)
+		var/cluster_idle = (world.time - master.last_spread_time) > SPACEVINE_CLUSTER_IDLE_THRESHOLD
+		if(!prob(cluster_idle ? SPACEVINE_DOOR_PRY_CHANCE_SATURATED : SPACEVINE_DOOR_PRY_CHANCE_ACTIVE))
+			return
+		pry_door(locate(/obj/machinery/door/airlock) in get_step(src, pick(door_dirs)))
 		return
-
-	if(is_space_or_openspace(stepturf) || !stepturf.Enter(src))
+	else
 		return
+	// BUBBER EDIT ADDITION END - SPACE VINES OVERHAUL
 	if(ischasm(stepturf) && !HAS_TRAIT(stepturf, TRAIT_CHASM_STOPPED))
 		return
 	if(islava(stepturf) && !HAS_TRAIT(stepturf, TRAIT_LAVA_STOPPED))
